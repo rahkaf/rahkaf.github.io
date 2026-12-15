@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://rahkaf.github.io/sitemap.xml
