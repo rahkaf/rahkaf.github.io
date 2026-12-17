@@ -7,10 +7,7 @@
 <meta name="theme-color" content="#FFFFFF" />
 <title>Fakhar Imam Zikri — AI Engineer</title>
 <meta name="description" content="Fakhar Imam Zikri is an AI Engineer in Gilgit, Pakistan, building RAG systems, agents and self-hosted LLM inference with LangChain, LangGraph, FastAPI and Ollama." />
-<link rel="canonical" href="https://rahkaf.github.io/" />
 <meta property="og:type" content="website" />
-<meta property="og:url" content="https://rahkaf.github.io/" />
-<meta property="og:image" content="https://github.com/rahkaf.png" />
 <meta property="og:title" content="Fakhar Imam Zikri — AI Engineer" />
 <meta property="og:description" content="RAG systems, agents and self-hosted LLM inference. LangChain · LangGraph · FastAPI · Ollama." />
 <meta name="twitter:card" content="summary" />
@@ -429,7 +426,7 @@ footer { margin-top: 56px; font: 500 12px/1.8 var(--mono); color: var(--muted); 
     <div class="wrap">
       <p class="index reveal"><b>02</b>Work</p>
       <h2 class="title reveal">Selected work</h2>
-      <p class="sub reveal">Agentic pipelines, RAG systems and self-hosted inference. Each one is a problem, an approach and what shipped.</p>
+      <p class="sub reveal">Agentic pipelines, RAG systems and self-hosted inference. Each one is a problem, an approach and where it stands.</p>
 
       <article class="feature reveal">
         <div class="diagram" role="img" aria-label="Pipeline: decompose, parallel search, extract, summarize, cross-check, synthesize into a cited report"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect class="nd" x="14" y="30" width="84" height="42" rx="7"/><text class="tx" x="56.0" y="49.0" text-anchor="middle">1 Decompose</text><text class="sb" x="56.0" y="61.0" text-anchor="middle">question</text><rect class="nd ac" x="118" y="30" width="84" height="42" rx="7"/><text class="tx" x="160.0" y="49.0" text-anchor="middle">2 Search</text><text class="sb" x="160.0" y="61.0" text-anchor="middle">parallel × N</text><rect class="nd" x="222" y="30" width="84" height="42" rx="7"/><text class="tx" x="264.0" y="49.0" text-anchor="middle">3 Extract</text><text class="sb" x="264.0" y="61.0" text-anchor="middle">Pydantic</text><rect class="nd" x="222" y="118" width="84" height="42" rx="7"/><text class="tx" x="264.0" y="137.0" text-anchor="middle">4 Summarize</text><text class="sb" x="264.0" y="149.0" text-anchor="middle">per source</text><rect class="nd ac" x="118" y="118" width="84" height="42" rx="7"/><text class="tx" x="160.0" y="137.0" text-anchor="middle">5 Cross-check</text><text class="sb" x="160.0" y="149.0" text-anchor="middle">LLM-as-judge</text><rect class="nd" x="14" y="118" width="84" height="42" rx="7"/><text class="tx" x="56.0" y="137.0" text-anchor="middle">6 Synthesize</text><text class="sb" x="56.0" y="149.0" text-anchor="middle">report</text><path class="ln" d="M98 51 L118 51"/><polygon class="hd" points="118,51 113.5,48.3 113.5,53.7"/><path class="ln" d="M202 51 L222 51"/><polygon class="hd" points="222,51 217.5,48.3 217.5,53.7"/><path class="ln" d="M264 72 L264 118"/><polygon class="hd" points="264,118 266.7,113.5 261.3,113.5"/><path class="ln" d="M222 139 L202 139"/><polygon class="hd" points="202,139 206.5,141.7 206.5,136.3"/><path class="ln" d="M118 139 L98 139"/><polygon class="hd" points="98,139 102.5,141.7 102.5,136.3"/><path class="ln" d="M56 160 L56 178"/><polygon class="hd" points="56,178 58.7,173.5 53.3,173.5"/><text class="out" x="64" y="186">cited report</text></svg></div>
@@ -452,9 +449,9 @@ footer { margin-top: 56px; font: 500 12px/1.8 var(--mono); color: var(--muted); 
       <div class="cards">
         <article class="card reveal">
           <div class="diagram" role="img" aria-label="Customer question passes guardrails, then RAG over a curated knowledge base, then resolves or hands off"><svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><rect class="nd" x="14" y="24" width="84" height="42" rx="7"/><text class="tx" x="56.0" y="43.0" text-anchor="middle">Customer</text><text class="sb" x="56.0" y="55.0" text-anchor="middle">question</text><rect class="nd ac" x="118" y="24" width="84" height="42" rx="7"/><text class="tx" x="160.0" y="43.0" text-anchor="middle">Guardrails</text><text class="sb" x="160.0" y="55.0" text-anchor="middle">jailbreak-tested</text><rect class="nd" x="222" y="24" width="84" height="42" rx="7"/><text class="tx" x="264.0" y="43.0" text-anchor="middle">Retrieve</text><text class="sb" x="264.0" y="55.0" text-anchor="middle">curated KB</text><rect class="nd" x="222" y="118" width="84" height="42" rx="7"/><text class="tx" x="264.0" y="137.0" text-anchor="middle">LLM</text><text class="sb" x="264.0" y="149.0" text-anchor="middle">answer</text><rect class="nd ac" x="118" y="118" width="84" height="42" rx="7"/><text class="tx" x="160.0" y="137.0" text-anchor="middle">Resolve</text><text class="sb" x="160.0" y="149.0" text-anchor="middle">or hand off</text><path class="ln" d="M98 45 L118 45"/><polygon class="hd" points="118,45 113.5,42.3 113.5,47.7"/><path class="ln" d="M202 45 L222 45"/><polygon class="hd" points="222,45 217.5,42.3 217.5,47.7"/><path class="ln" d="M264 66 L264 118"/><polygon class="hd" points="264,118 266.7,113.5 261.3,113.5"/><path class="ln" d="M222 139 L202 139"/><polygon class="hd" points="202,139 206.5,141.7 206.5,136.3"/><text class="out" x="14" y="150">sales + support</text></svg></div>
-          <p class="tag"><b>Production</b>&nbsp;· IdeoMetriX</p>
+          <p class="tag"><b>In progress</b>&nbsp;· IdeoMetriX</p>
           <h3>Hotela support chatbot</h3>
-          <p>A sales and support assistant has to stay on-brand and can't be talked out of its rules. I built the RAG layer on a curated knowledge base and a safety and jailbreak QA suite to test it.</p>
+          <p>A sales and support assistant has to stay on-brand and can't be talked out of its rules. I'm building its knowledge base and system prompt, and I run safety and jailbreak tests on it so it holds up under pressure.</p>
           <p class="stack">RAG · Guardrails · QA testing</p>
           <div class="links"><a class="link" href="mailto:rahkaf19@gmail.com?subject=Walkthrough%3A%20Hotela%20chatbot">Ask for a walkthrough<svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><use href="#i-arrow"/></svg></a></div>
         </article>
@@ -516,7 +513,7 @@ footer { margin-top: 56px; font: 500 12px/1.8 var(--mono); color: var(--muted); 
             <h3>AI Specialist</h3><span class="org">IdeoMetriX</span>
             <ul>
               <li>Build the AI layer across the company's products.</li>
-              <li>Shipped Hotela, a RAG sales and support chatbot with a curated knowledge base and a safety and jailbreak QA suite.</li>
+              <li>Building the knowledge base and system prompt for Hotela, a RAG sales and support chatbot, with safety and jailbreak testing.</li>
             </ul>
           </div>
         </div>
@@ -580,7 +577,7 @@ footer { margin-top: 56px; font: 500 12px/1.8 var(--mono); color: var(--muted); 
         <div class="mini reveal">
           <h3>Education</h3>
           <p class="deg">B.S. Computer Science</p>
-          <p>Karakoram International University, Gilgit<br><span style="color:var(--muted);font:500 12.5px/1.8 var(--mono)">2022 – 2026 · Expected 2026</span></p>
+          <p>Karakoram International University, Gilgit<br><span style="color:var(--muted);font:500 12.5px/1.8 var(--mono)">2022 – 2026 · Completed</span></p>
         </div>
         <div class="mini reveal">
           <h3>Certifications</h3>
@@ -613,7 +610,7 @@ footer { margin-top: 56px; font: 500 12px/1.8 var(--mono); color: var(--muted); 
       <a class="contact-card" href="https://github.com/rahkaf" target="_blank" rel="noopener"><small>GitHub</small><b>github.com/rahkaf</b><span>Research agent, RAG systems, vision models and tools.</span></a>
       <a class="contact-card" href="https://www.fiverr.com/rahkaf19" target="_blank" rel="noopener"><small>Fiverr</small><b>fiverr.com/rahkaf19</b><span>Freelance AI, chatbot and automation gigs.</span></a>
       <a class="contact-card" href="https://www.upwork.com/freelancers/~01462db5bad8badafd" target="_blank" rel="noopener"><small>Upwork</small><b>Fakhar Imam Z.</b><span>AI Agent Developer: RAG systems and LLM automation.</span></a>
-      <a class="contact-card" data-cv href="resume.pdf" download><small>CV</small><b>Download CV</b><span>One-page PDF for hiring teams and referrals.</span></a>
+      <a class="contact-card" data-cv href="resume.pdf" download><small>CV</small><b>Download CV</b><span>Two-page PDF for hiring teams and referrals.</span></a>
     </div>
     <ul class="avail reveal"><li>Open to remote AI Engineer roles</li><li>Freelance RAG / LLM builds</li><li>Gilgit, Pakistan · UTC+5</li><li>Replies within 24 hours</li></ul>
 
@@ -715,11 +712,11 @@ if (!gl) { document.documentElement.classList.add("no-gl"); return; }
 var SCROLL_LERP = 0.07, STAGGER = 0.35, NOISE_AMP = 0.11, INTRO_SECONDS = 2.6;
 var QUERY_RADIUS_PX = 190, K_NEAR = 7, RETURN_K = 26, RETURN_DAMPING = 7.5, PULL = 5;
 var PALETTE = [
-  [0.02, 0.08, 0.28], [0.05, 0.22, 0.58], [0.10, 0.38, 0.78],
-  [0.00, 0.45, 0.55], [0.71, 0.33, 0.04], [0.30, 0.42, 0.62]
+  [0.01, 0.04, 0.18], [0.02, 0.12, 0.42], [0.04, 0.22, 0.60],
+  [0.00, 0.32, 0.42], [0.58, 0.24, 0.02], [0.14, 0.24, 0.45]
 ];
-var PALETTE_W = [0.18, 0.30, 0.30, 0.15, 0.04, 0.03];
-var ACCENT = [0.05, 0.25, 0.65];
+var PALETTE_W = [0.30, 0.34, 0.20, 0.10, 0.04, 0.02];
+var ACCENT = [0.02, 0.14, 0.48];
 
 var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 var small = Math.min(window.innerWidth, window.innerHeight) < 640 || (("ontouchstart" in window) && window.innerWidth < 900);
@@ -743,9 +740,9 @@ var palpha = new Float32Array(N_MAX), pcolor = new Float32Array(N_MAX * 3), curl
     seed[i] = rand(); role[i] = rand();
     curlAngle[i] = rand() * Math.PI * 2;
     var r = rand();
-    if (r < 0.015)     { psize[i] = 15 + rand() * 15; palpha[i] = 0.14 + rand() * 0.10; }
-    else if (r < 0.10) { psize[i] = 6 + rand() * 6;   palpha[i] = 0.5 + rand() * 0.35; }
-    else               { psize[i] = 2 + Math.pow(rand(), 2.0) * 3.4; palpha[i] = 0.55 + rand() * 0.45; }
+    if (r < 0.015)     { psize[i] = 15 + rand() * 15; palpha[i] = 0.24 + rand() * 0.12; }
+    else if (r < 0.10) { psize[i] = 6 + rand() * 6;   palpha[i] = 0.68 + rand() * 0.32; }
+    else               { psize[i] = 2 + Math.pow(rand(), 2.0) * 3.4; palpha[i] = 0.78 + rand() * 0.22; }
     var pick = rand(), acc = 0, ci = 0;
     for (var c = 0; c < PALETTE_W.length; c++) { acc += PALETTE_W[c]; if (pick <= acc) { ci = c; break; } }
     var col = PALETTE[ci];
@@ -872,19 +869,19 @@ function buildFormations() {
   var vh = function () { return window.innerHeight; };
   frames = [
     { pos: galaxy, bright: 1.25, size: 1.12, graph: 0, anchor: function () { return 0; } },
-    { pos: parted, bright: 0.55, size: 0.76, graph: 0, anchor: function () { return docTop("about"); } },
+    { pos: parted, bright: 0.75, size: 0.76, graph: 0, anchor: function () { return docTop("about"); } },
     { pos: net,   bright: 1.15, size: 1.02, graph: 1, anchor: function () { return docTop("constellation") + vh() * 0.14; } },
     { pos: net,   bright: 1.15, size: 1.02, graph: 1, anchor: function () { return docTop("constellation") + vh() * 0.46; } },
-    { pos: scaled(net, 3.4, 0, -0.12), bright: 0.85, size: 1.25, graph: 0,
+    { pos: scaled(net, 3.4, 0, -0.12), bright: 1.0, size: 1.25, graph: 0,
       anchor: function () { return docTop("constellation") + docH("constellation") - vh() * 0.12; } },
-    { pos: sA, bright: 0.34, size: 0.72, graph: 0, anchor: function () { return docTop("work") + docH("work") * 0.30; } },
-    { pos: sB, bright: 0.34, size: 0.72, graph: 0, anchor: function () { return docTop("experience") + docH("experience") * 0.35; } },
-    { pos: sC, bright: 0.34, size: 0.72, graph: 0, anchor: function () { return docTop("skills") + docH("skills") * 0.35; } },
+    { pos: sA, bright: 0.58, size: 0.72, graph: 0, anchor: function () { return docTop("work") + docH("work") * 0.30; } },
+    { pos: sB, bright: 0.58, size: 0.72, graph: 0, anchor: function () { return docTop("experience") + docH("experience") * 0.35; } },
+    { pos: sC, bright: 0.58, size: 0.72, graph: 0, anchor: function () { return docTop("skills") + docH("skills") * 0.35; } },
     { pos: orbit, bright: 1.15, size: 1.02, graph: 0, anchor: function () { return docTop("orbit") + vh() * 0.10; } },
     { pos: orbit, bright: 1.15, size: 1.02, graph: 0, anchor: function () { return docTop("orbit") + vh() * 0.38; } },
-    { pos: scaled(orbit, 3.8, 0, 0), bright: 0.90, size: 1.30, graph: 0,
+    { pos: scaled(orbit, 3.8, 0, 0), bright: 1.05, size: 1.30, graph: 0,
       anchor: function () { return docTop("orbit") + docH("orbit") - vh() * 0.12; } },
-    { pos: sEnd, bright: 0.36, size: 0.76, graph: 0,
+    { pos: sEnd, bright: 0.58, size: 0.76, graph: 0,
       anchor: function () { return Math.max(0, document.documentElement.scrollHeight - vh()); } }
   ];
   computeAnchors();
