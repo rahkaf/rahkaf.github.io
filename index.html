@@ -800,7 +800,8 @@ function genSparse() {
 }
 
 /* perceptron: input, hidden and output layers joined by particle streams */
-var NET_LAYERS = [4, 6, 4, 1], NET_NODES = [], NET_EDGES = [];
+var NET_LAYERS = [8, 6, 4, 1], NET_NODES = [], NET_EDGES = [];
+var flowEdge = new Int32Array(N_MAX), flowT0 = new Float32Array(N_MAX), flowSpeed = new Float32Array(N_MAX);
 (function () {
   var xs = [0.2, 1.9, 3.6, 5.0];
   NET_LAYERS.forEach(function (count, layer) {
@@ -829,12 +830,14 @@ function genPerceptron() {
   for (var i = 0; i < N_MAX; i++) {
     var x, y;
     if (rand() < 0.26) {                      // cluster at a node
+      flowEdge[i] = -1;
       var n = netNodePos[(rand() * netNodePos.length) | 0];
       x = n[0] + gauss() * 0.03 * w; y = n[1] + gauss() * 0.03 * w;
     } else {                                   // dust along an edge
       var pick = rand() * total, k = 0;
       while (k < lens.length - 1 && pick > lens[k]) { pick -= lens[k]; k++; }
       var e = NET_EDGES[k], a = netNodePos[e[0]], b = netNodePos[e[1]], t = rand();
+      flowEdge[i] = k; flowT0[i] = t; flowSpeed[i] = 0.30 + rand() * 0.22;
       x = a[0] + (b[0] - a[0]) * t + gauss() * 0.012 * w; y = a[1] + (b[1] - a[1]) * t + gauss() * 0.012 * w;
     }
     out[i * 2] = x; out[i * 2 + 1] = y;
@@ -1077,7 +1080,7 @@ function frame(now) {
   var tx, ty, ts;
   if (reduced) { ts = 0; tx = q.x; ty = q.y; }
   else if (hasPointer) { tx = mouse.tx; ty = mouse.ty; ts = 1; }
-  else { tx = Math.cos(time * 0.21) * aspect * 0.55 + aspect * 0.12; ty = Math.sin(time * 0.29) * 0.55; ts = 0.55; }
+  else { tx = Math.cos(time * 0.21) * aspect * 0.55 + aspect * 0.12; ty = Math.sin(time * 0.29) * 0.55; ts = 0.55 * (1 - 0.85 * graphW); }
   if (!q.init) { q.x = tx; q.y = ty; q.init = true; }
   var follow = hasPointer ? 0.35 : 0.04, oldX = q.x, oldY = q.y;
   q.x += (tx - q.x) * follow; q.y += (ty - q.y) * follow;
@@ -1100,6 +1103,12 @@ function frame(now) {
       ax = GALAXY_CX + dx * gCos - dy * gSin; ay = GALAXY_CY + dx * gSin + dy * gCos;
     }
     var x = ax + (bx - ax) * lt, y = ay + (by - ay) * lt;
+    if (graphW > 0.01 && flowEdge[i] >= 0) {
+      var fe = NET_EDGES[flowEdge[i]], fa = netNodePos[fe[0]], fb = netNodePos[fe[1]];
+      var ft = flowT0[i] + time * flowSpeed[i]; ft -= Math.floor(ft);
+      var fd = (ft - flowT0[i]) * graphW;
+      x += (fb[0] - fa[0]) * fd; y += (fb[1] - fa[1]) * fd;
+    }
     if (lt > 0.001 && lt < 0.999) {
       var amp = Math.sin(lt * Math.PI) * noiseAmp * (0.35 + sd * 0.9), ca = curlAngle[i] + lt * 2.6;
       x += Math.cos(ca) * amp; y += Math.sin(ca) * amp * 0.8;
