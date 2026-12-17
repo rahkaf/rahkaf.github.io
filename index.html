@@ -418,8 +418,8 @@ footer { margin-top: 56px; font: 500 12px/1.8 var(--mono); color: var(--muted); 
     </div>
   </section>
 
-  <!-- CONSTELLATION · node-link graph -->
-  <section class="stage net" id="constellation" aria-hidden="true"></section>
+  <!-- PERCEPTRON · node-link graph -->
+  <section class="stage net" id="perceptron" aria-hidden="true"></section>
 
   <!-- WORK -->
   <section class="block" id="work">
@@ -699,7 +699,7 @@ var SITE = {
    Particle backdrop — raw WebGL, no libraries, no external assets.
    The field behaves like an embedding space: the cursor (or, on touch
    devices, a slowly drifting probe) is a query vector that lights up
-   its nearest neighbours and links to them. A neural constellation resolves
+   its nearest neighbours and links to them. A perceptron resolves
    as a node-link graph.
    ================================================================ */
 (function () {
@@ -799,11 +799,23 @@ function genSparse() {
   return out;
 }
 
-/* neural constellation: layered node clusters joined by particle streams */
-var NET_NODES = [[0,1],[0,2.6],[1.6,.4],[1.8,1.8],[1.6,3.2],[3.4,1],[3.6,2.6],[5.2,1.8]];
-var NET_EDGES = [[0,2],[0,3],[1,3],[1,4],[2,5],[3,5],[3,6],[4,6],[5,7],[6,7]];
+/* perceptron: input, hidden and output layers joined by particle streams */
+var NET_LAYERS = [4, 6, 4, 1], NET_NODES = [], NET_EDGES = [];
+(function () {
+  var xs = [0.2, 1.9, 3.6, 5.0];
+  NET_LAYERS.forEach(function (count, layer) {
+    var start = NET_NODES.length;
+    for (var i = 0; i < count; i++)
+      NET_NODES.push([xs[layer], count === 1 ? 1.8 : 0.3 + i * (3.0 / (count - 1))]);
+    if (layer > 0) {
+      var prev = start - NET_LAYERS[layer - 1];
+      for (var a = prev; a < start; a++)
+        for (var b = start; b < start + count; b++) NET_EDGES.push([a, b]);
+    }
+  });
+})();
 var netNodePos = [], netLineArr = null;
-function genConstellation() {
+function genPerceptron() {
   var w = Math.min(aspect * 1.55, 1.35), h = w * 4 / 6, cy = -0.12;
   netNodePos = NET_NODES.map(function (n) { return [(n[0] / 5.2 - 0.5) * w, cy + (n[1] / 3.6 - 0.5) * h]; });
   netLineArr = new Float32Array(NET_EDGES.length * 4);
@@ -862,7 +874,7 @@ function docTop(id) { var el = document.getElementById(id); return el.getBoundin
 function docH(id) { return document.getElementById(id).offsetHeight; }
 function buildFormations() {
   rngState = 987654321;
-  var galaxy = genGalaxy(), parted = genParted(), net = genConstellation();
+  var galaxy = genGalaxy(), parted = genParted(), net = genPerceptron();
   var sA = genSparse(), sB = genSparse(), sC = genSparse(), orbit = genOrbit(), sEnd = genSparse();
   scatter = genSparse();
   for (var i = 0; i < N_MAX; i++) { scatter[i * 2] *= 1.25; scatter[i * 2 + 1] *= 1.2; }
@@ -870,10 +882,10 @@ function buildFormations() {
   frames = [
     { pos: galaxy, bright: 1.25, size: 1.12, graph: 0, anchor: function () { return 0; } },
     { pos: parted, bright: 0.75, size: 0.76, graph: 0, anchor: function () { return docTop("about"); } },
-    { pos: net,   bright: 1.15, size: 1.02, graph: 1, anchor: function () { return docTop("constellation") + vh() * 0.14; } },
-    { pos: net,   bright: 1.15, size: 1.02, graph: 1, anchor: function () { return docTop("constellation") + vh() * 0.46; } },
+    { pos: net,   bright: 1.15, size: 1.02, graph: 1, anchor: function () { return docTop("perceptron") + vh() * 0.14; } },
+    { pos: net,   bright: 1.15, size: 1.02, graph: 1, anchor: function () { return docTop("perceptron") + vh() * 0.46; } },
     { pos: scaled(net, 3.4, 0, -0.12), bright: 1.0, size: 1.25, graph: 0,
-      anchor: function () { return docTop("constellation") + docH("constellation") - vh() * 0.12; } },
+      anchor: function () { return docTop("perceptron") + docH("perceptron") - vh() * 0.12; } },
     { pos: sA, bright: 0.58, size: 0.72, graph: 0, anchor: function () { return docTop("work") + docH("work") * 0.30; } },
     { pos: sB, bright: 0.58, size: 0.72, graph: 0, anchor: function () { return docTop("experience") + docH("experience") * 0.35; } },
     { pos: sC, bright: 0.58, size: 0.72, graph: 0, anchor: function () { return docTop("skills") + docH("skills") * 0.35; } },
@@ -1138,7 +1150,7 @@ function frame(now) {
     }
   }
 
-  /* extras: the query point itself + constellation nodes */
+  /* extras: the query point itself + perceptron nodes */
   exPos[0] = q.x / breathe; exPos[1] = q.y / breathe; exSize[0] = 13; exAlp[0] = 0.85 * q.s * introT;
   exCol[0] = ACCENT[0]; exCol[1] = ACCENT[1]; exCol[2] = ACCENT[2];
   for (var e = 0; e < NET_NODES.length; e++) {
