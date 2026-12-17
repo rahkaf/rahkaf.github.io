@@ -829,10 +829,10 @@ function genPerceptron() {
   var out = new Float32Array(N_MAX * 2);
   for (var i = 0; i < N_MAX; i++) {
     var x, y;
-    if (rand() < 0.26) {                      // cluster at a node
+    if (rand() < 0.32) {                      // cluster at a node
       flowEdge[i] = -1;
       var n = netNodePos[(rand() * netNodePos.length) | 0];
-      x = n[0] + gauss() * 0.03 * w; y = n[1] + gauss() * 0.03 * w;
+      x = n[0] + gauss() * 0.024 * w; y = n[1] + gauss() * 0.024 * w;
     } else {                                   // dust along an edge
       var pick = rand() * total, k = 0;
       while (k < lens.length - 1 && pick > lens[k]) { pick -= lens[k]; k++; }
@@ -1164,7 +1164,7 @@ function frame(now) {
   exCol[0] = ACCENT[0]; exCol[1] = ACCENT[1]; exCol[2] = ACCENT[2];
   for (var e = 0; e < NET_NODES.length; e++) {
     var np = netNodePos[e] || [0, 0], o = 1 + e;
-    exPos[o * 2] = np[0]; exPos[o * 2 + 1] = np[1]; exSize[o] = 22; exAlp[o] = 0.9 * graphW;
+    exPos[o * 2] = np[0]; exPos[o * 2 + 1] = np[1]; exSize[o] = 22; exAlp[o] = 0;
     exCol[o * 3] = 0.05; exCol[o * 3 + 1] = 0.25; exCol[o * 3 + 2] = 0.65;
   }
 
@@ -1179,7 +1179,7 @@ function frame(now) {
   gl.bindBuffer(gl.ARRAY_BUFFER, alpBuf);  gl.bufferSubData(gl.ARRAY_BUFFER, 0, alpArr);
   drawPoints(posBuf, sizeBuf, colBuf, alpBuf, n);
 
-  if (graphW > 0.01) drawLines(lineBuf, NET_EDGES.length * 2, breathe, ACCENT[0], ACCENT[1], ACCENT[2], 0.34 * graphW * introT);
+  /* connections are the flowing particles themselves; no drawn lines */
   if (nLines) {
     gl.bindBuffer(gl.ARRAY_BUFFER, qLineBuf); gl.bufferSubData(gl.ARRAY_BUFFER, 0, qLineArr);
     drawLines(qLineBuf, nLines * 2, 1, ACCENT[0], ACCENT[1], ACCENT[2], 0.32 * q.s);
